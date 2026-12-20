@@ -6,6 +6,49 @@ every public-domain Christmas carol it could eat?
 
 Real carols are already pretty weird. The chain just weaponizes that.
 
+## Why a Lisp proof of concept is interesting here
+
+The markov chain is the joke. Hy is the point. This repo doubles as a proof of concept
+for what s-expressions buy you when the domain is stochastic text generation.
+
+**The chain is just a dictionary, and Lisp says that out loud.**
+Strip the theory and a second-order markov model is one hash map: `("old" "king") →
+["cole", "of", "was"]`. Ruby Quiz #74's winners spent their lines on data structures
+(flattened hash trees, frequency arrays). In Hy the whole engine is `(setv chain {})`
+plus one recursive-looking walk. Nothing hides the mechanism, because there is nothing
+left to hide. Order-2 becomes order-3 by changing one tuple's length. That transparency
+is the pedagogical payoff: anyone reading `carol/engine.hy` sees generation, transition,
+and termination as three ordinary functions, not a framework.
+
+**Code is data pays off on the corpus side.**
+Corpus wrangling is transformation pipelines: strip Gutenberg headers, split stanzas,
+filter poetic-looking blocks, dedupe by fingerprint. Those are lists flowing through
+`lfor` comprehensions, Lisp's native territory. The `:if` filters read like the grammar
+of the task, not boilerplate around it.
+
+**Interop without a border checkpoint.**
+Hy compiles to Python AST, so it is not a bridge, it *is* Python. FastAPI, pytest,
+json, pathlib, random.Random: all used directly, no bindings layer, no FFI. That is
+the deployment story too: Vercel rejected Haskell but speaks Python natively, and a
+one-line `import hy` in `api/index.py` teaches the runtime Lisp. A compiled Lisp
+(ClojureScript, GHC-WASM Haskell) fights its host; Hy moves in with it.
+
+**Lazy and immutable stay invited, not mandatory.**
+Pure functions everywhere (`chain`, `beginnings`, rng passed in, no globals mutated
+except the warm singleton at import), but you drop into imperative `while` at the
+word-walk loop when that is clearer. Lisp culture lets both idioms live in one file;
+the tests pin determinism via seeded rng either way.
+
+**The statistical punchline the game demonstrates.**
+Markov chains expose how much of "style" is just local transition statistics. The
+chain reproduces carol vocabulary and cadence (`"The boris hede, as I am?"`) with zero
+grammar and one book of context, yet every output is recognizably *carol-ish*. The
+game works as a party activity precisely because human grammaticality detectors fail
+on 19th-century syntax: realism and chaos converge, and the residual difference is
+semantic drift, which is exactly what order-2 chains cannot carry. You can feel the
+information ceiling of the model from inside a party game. Want more coherence? Bump
+the order. Want more chaos? Lower it. The knob is one integer, in one hash key.
+
 ## Stack
 
 - **Hy** — a Lisp that compiles to Python. The corpus parser, the markov engine, and the
@@ -18,6 +61,10 @@ Real carols are already pretty weird. The chain just weaponizes that.
   ```bash
   ./scripts/ralph.sh 10        # each iteration spawns a fresh opencode agent
   ```
+
+**Files worth reading, in order:** `carol/engine.hy` (the whole model, ~100 lines),
+`carol/corpus.hy` (779 verses from raw Gutenberg dumps), `tests/test_engine.py`
+(the contract).
 
 ## Play
 
@@ -33,8 +80,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requiremen
 .venv/bin/uvicorn api.index:app --reload   # local server
 ```
 
-Rebuild the corpus: `.venv/bin/python -m carol.fetch_corpus` (downloads public-domain
-texts from Project Gutenberg, parses verses, writes `data/carols.json`).
+Rebuild the corpus: `.venv/bin/python scripts/build_corpus.py` (parses the
+public-domain Gutenberg dumps in `data/raw/` and writes `data/carols.json`).
 
 ## Deploy
 
