@@ -6,6 +6,10 @@ every public-domain Christmas carol it could eat?
 
 Real carols are already pretty weird. The chain just weaponizes that.
 
+> **Lineage:** this game is a direct homage to [Ruby Quiz #74 — Markov Chains](https://rubyquiz.com/quiz74.html)
+> (James Edward Gray II, April 2006), refactored from Ruby into Hy and given a Christmas coat.
+> Full credits below.
+
 ## Why a Lisp proof of concept is interesting here
 
 The markov chain is the joke. Hy is the point. This repo doubles as a proof of concept
@@ -88,3 +92,45 @@ public-domain Gutenberg dumps in `data/raw/` and writes `data/carols.json`).
 Vercel Python runtime. `vercel.json` mounts the FastAPI app at `/api/*` and serves
 `static/` for everything else. No Haskell was harmed, though we considered it;
 Vercel has no GHC runtime, and Hy turns out to be the funnier parenthesis.
+
+## Credits & lineage
+
+**Ruby Quiz #74: Markov Chains — the direct ancestor.**
+[Ruby Quiz](https://rubyquiz.com/) was a weekly Ruby programming challenge run by
+James Edward Gray II, and [quiz #74](https://rubyquiz.com/quiz74.html) (April 2006)
+was his text-generation assignment. Its brief, verbatim: *"we're going to teach your
+computer to weave tall tales."* The quiz introduced the order concept (how many
+previous words condition the next one), discussed word-level versus character-level
+chains, and pointed solvers at Project Gutenberg for source material. Everything
+load-bearing in this repo descends from that page: the second-order word chain in
+`carol/engine.hy`, the beginnings list for sentence starts, the punctuation-trailing
+words, and the corpus strategy. The quiz's own summary (built on Jon Egil Strand's and
+Dominik Bathon's frequency-hash designs) is still one of the best short explanations
+of markov text generation anywhere, and it taught 2006's Ruby community this trick
+one nested hash at a time. Twenty years on, the trick still works, in any language,
+including one that ends every line in `)`.
+
+**Mark V. Shaney — the grandparent.**
+The Ruby Quiz #74 solutions explicitly invoked the legendary 1980s Usenet poster
+whose postings were markov-generated near-English, published under the pun name
+Mark V. Shaney. Every "the machine wrote this and it almost makes sense" artifact,
+including this game, is that poster's descendant.
+
+**The corpus — Project Gutenberg.**
+All carols are public domain, from three eBook dumps in `data/raw/`:
+
+- [#72492](https://www.gutenberg.org/ebooks/72492) — *Christmas Carols: Old English
+  carols for Christmas and other festivals*, ed. L. Edna Walter (MacMillan, 1922)
+- [#47956](https://www.gutenberg.org/ebooks/47956) — *Christmastide: Its History,
+  Festivities, and Carols*, William Sandys (1800s)
+- [#44524](https://www.gutenberg.org/ebooks/44524) — *Christmas in Poetry: Carols and
+  Poems*, Carnegie Library School Association
+
+Thanks to Distributed Proofreaders and Project Gutenberg for keeping these in print
+two centuries after their authors stopped collecting royalties.
+
+**Also:** [Hy](https://hylang.org) for Lisp-on-Python; [FastAPI](https://fastapi.tiangolo.com)
+and [Vercel](https://vercel.com) for the serving; the [Ralph loop](https://github.com/snarktank/ralph)
+pattern (Geoffrey Huntley's technique) for the build discipline; Fraunces and IBM Plex
+Sans for the typography. The Dickens-free guarantee: no ghosts of future Christmas
+were consulted.
