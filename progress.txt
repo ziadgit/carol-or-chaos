@@ -7,3 +7,4 @@
 2026-12-20 | S3 | order-2 chain, 11212 nodes / 16471 edges over 779 verses. Hy notes: dicts need tuple keys (lists unhashable), lfor filters are ':if cond', nested for-parens count carefully. Fake-vs-real API round shape proven.
 2026-12-20 | S4 | routing stays in api/index.py via app.add_api_route (Hy decorator forms are clunky); warm chain at import ~40ms. Proven: /api/health /api/stats /api/verse.
 2026-12-20 | S5 | static/ served by @vercel/static builds + routes table; vercel dev proved html+api+css on :8735. game.js keeps score/streak in localStorage, share copies brag text.
+2026-12-20 | S6 | LIVE at https://carol-or-chaos.vercel.app (health/verse/homepage/css all verified). Repo: github.com/ziadgit/carol-or-chaos. ALL STORIES PASS.

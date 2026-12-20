@@ -61,7 +61,7 @@
     {
       "id": "S6",
       "title": "Deploy to Vercel and push to GitHub",
-      "passes": false,
+      "passes": true,
       "steps": [
         "vercel link + deploy production",
         "verify prod /api/verse and homepage",
