@@ -38,7 +38,7 @@
     {
       "id": "S4",
       "title": "FastAPI app and Vercel config",
-      "passes": false,
+      "passes": true,
       "steps": [
         "api/index.py bootstrap: import hy, mount FastAPI from src",
         "GET /api/verse returns one round, GET /api/stats returns corpus stats, GET /api/health",
