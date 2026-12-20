@@ -1,0 +1,4 @@
+# progress.txt — Ralph memory log
+# Format: YYYY-MM-DD | story | note
+
+2026-12-20 | S1 | Scaffold complete. decided: corpus + chain + quiz in Hy under carol/, FastAPI shim in api/, static frontend in static/. Vercel python runtime confirmed via docs 2026-11; CLI authed as ziadgit.

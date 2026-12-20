@@ -1,0 +1,73 @@
+{
+  "project": "carol-or-chaos",
+  "branchName": "main",
+  "stories": [
+    {
+      "id": "S1",
+      "title": "Repo scaffold and Ralph wiring",
+      "passes": true,
+      "steps": [
+        "git init, README, .gitignore, requirements files",
+        "prd.json, prompt.md, progress.txt, scripts/ralph.sh"
+      ],
+      "verify": "git log has commit; ralph.sh executable"
+    },
+    {
+      "id": "S2",
+      "title": "Public-domain carol corpus",
+      "passes": false,
+      "steps": [
+        "scripts/fetch_corpus fetches public-domain Christmas carols from Project Gutenberg",
+        "Hy module parses raw texts into clean 4-line verses, deduped",
+        "writes data/carols.json (verses + titles)"
+      ],
+      "verify": "data/carols.json exists with 50+ verses; script idempotent"
+    },
+    {
+      "id": "S3",
+      "title": "Hy markov engine and quiz assembly",
+      "passes": false,
+      "steps": [
+        "carol/engine.hy: order-2 word chain over corpus",
+        "generate_fake_verse rejects outputs that are verbatim corpus lines",
+        "make_round picks one real + fair pairing, quiz.hy assembles rounds",
+        "pytest suite covering engine + quiz"
+      ],
+      "verify": "pytest passes locally"
+    },
+    {
+      "id": "S4",
+      "title": "FastAPI app and Vercel config",
+      "passes": false,
+      "steps": [
+        "api/index.py bootstrap: import hy, mount FastAPI from src",
+        "GET /api/verse returns one round, GET /api/stats returns corpus stats, GET /api/health",
+        "vercel.json: python runtime, includeFiles for data, rewrites /api/* to function"
+      ],
+      "verify": "uvicorn local + curl /api/verse returns valid JSON; vercel dev smoke OK"
+    },
+    {
+      "id": "S5",
+      "title": "Frontend game with festive polish",
+      "passes": false,
+      "steps": [
+        "static/index.html, styles.css, game.js",
+        "verse card, REAL vs CHAOS buttons, score and streak, reveal state with source line",
+        "share button copies result card text, subtle snow animation, responsive",
+        "typography: Fraunces + fallbacks, cream/green/red/gold palette"
+      ],
+      "verify": "manual pass on mobile width; console clean"
+    },
+    {
+      "id": "S6",
+      "title": "Deploy to Vercel and push to GitHub",
+      "passes": false,
+      "steps": [
+        "vercel link + deploy production",
+        "verify prod /api/verse and homepage",
+        "gh repo create ziadgit/carol-or-chaos --public --push"
+      ],
+      "verify": "prod URL returns game; GitHub repo live"
+    }
+  ]
+}
