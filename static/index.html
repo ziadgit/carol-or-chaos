@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carol or Chaos — a Christmas guessing game</title>
+  <meta name="description" content="Was that verse a real public-domain carol, or did a Lisp-trained Markov chain write it? Guess. Keep your streak. Ruin nobody's Christmas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="masthead">
+      <p class="kicker">A party game for the twenty-fifth</p>
+      <h1>Carol <span class="amp">or</span> Chaos</h1>
+      <p class="sub">One of these verses is a real public-domain carol.<br />The other was invented by a Lisp with 16,000 opinions.<br />Tell them apart.</p>
+    </header>
+
+    <section class="scorebar" aria-label="score">
+      <div class="pill"><span id="score">0</span><label>score</label></div>
+      <div class="pill"><span id="streak">0</span><label>streak</label></div>
+      <div class="pill"><span id="best">0</span><label>best</label></div>
+    </section>
+
+    <section class="stage" id="stage">
+      <article class="card" id="card">
+        <div class="card-top">
+          <span class="noel">✦</span>
+        </div>
+        <blockquote id="verse" class="verse">Loading the carols…</blockquote>
+        <div class="card-bottom"><span class="noel">✦</span></div>
+      </article>
+
+      <div class="choices" id="choices">
+        <button class="choice real" id="btn-real">Evergreen — REAL</button>
+        <button class="choice chaos" id="btn-chaos">Tinsel fire — CHAOS</button>
+      </div>
+
+      <div class="reveal" id="reveal" hidden>
+        <p class="verdict" id="verdict"></p>
+        <p class="attribution" id="attribution"></p>
+        <div class="reveal-actions">
+          <button class="next" id="btn-next">Next verse →</button>
+          <button class="share" id="btn-share">Copy brag</button>
+        </div>
+      </div>
+
+      <p class="error" id="error" hidden>The server ate this verse. Reload for another.</p>
+    </section>
+
+    <footer class="about">
+      <p id="about-line">Verses sampled from public-domain carol books on Project Gutenberg.
+      The CHAOS engine is a second-order Markov chain in <a href="https://hylang.org">Hy</a>, a Lisp that compiles to Python,
+      trained on the same books. Repo runs itself with a Ralph loop.</p>
+    </footer>
+  </main>
+
+  <script src="/game.js"></script>
+</body>
+</html>
