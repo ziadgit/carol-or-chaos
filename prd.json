@@ -26,7 +26,7 @@
     {
       "id": "S3",
       "title": "Hy markov engine and quiz assembly",
-      "passes": false,
+      "passes": true,
       "steps": [
         "carol/engine.hy: order-2 word chain over corpus",
         "generate_fake_verse rejects outputs that are verbatim corpus lines",
