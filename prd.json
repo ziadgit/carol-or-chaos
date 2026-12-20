@@ -49,7 +49,7 @@
     {
       "id": "S5",
       "title": "Frontend game with festive polish",
-      "passes": false,
+      "passes": true,
       "steps": [
         "static/index.html, styles.css, game.js",
         "verse card, REAL vs CHAOS buttons, score and streak, reveal state with source line",
