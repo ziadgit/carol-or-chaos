@@ -15,7 +15,7 @@
     {
       "id": "S2",
       "title": "Public-domain carol corpus",
-      "passes": false,
+      "passes": true,
       "steps": [
         "scripts/fetch_corpus fetches public-domain Christmas carols from Project Gutenberg",
         "Hy module parses raw texts into clean 4-line verses, deduped",
